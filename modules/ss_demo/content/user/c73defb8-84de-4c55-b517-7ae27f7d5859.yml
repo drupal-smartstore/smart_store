@@ -1,0 +1,55 @@
+_meta:
+  version: '1.0'
+  entity_type: user
+  uuid: c73defb8-84de-4c55-b517-7ae27f7d5859
+  default_langcode: en
+default:
+  preferred_langcode:
+    -
+      value: en
+  preferred_admin_langcode:
+    -
+      value: en
+  name:
+    -
+      value: suman
+  pass:
+    -
+      value: $2y$10$ptTG5p3C89tvqA39QKFvf.fgVWzUG2A7DHNdDX8U9wnLOhvGoQRtm
+      existing: ''
+      pre_hashed: false
+  mail:
+    -
+      value: muskan1@tothenew.com
+  timezone:
+    -
+      value: Asia/Kolkata
+  status:
+    -
+      value: true
+  created:
+    -
+      value: 1732088356
+  access:
+    -
+      value: 0
+  login:
+    -
+      value: 0
+  init:
+    -
+      value: muskan1@tothenew.com
+  path:
+    -
+      alias: ''
+      langcode: en
+      pathauto: 1
+  field_last_password_reset:
+    -
+      value: '2024-11-20T07:39:16'
+  field_password_expiration:
+    -
+      value: false
+  field_pending_expire_sent:
+    -
+      value: 0

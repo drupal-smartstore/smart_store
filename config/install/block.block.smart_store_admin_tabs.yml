@@ -1,0 +1,20 @@
+uuid: 28cc6974-678e-43f5-9b9c-d3c376a2470b
+langcode: en
+status: true
+dependencies:
+  theme:
+    - smart_store_admin
+id: smart_store_admin_tabs
+theme: smart_store_admin
+region: pre_content
+weight: -4
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'secondary tabs'
+  label_display: '0'
+  provider: core
+  primary: false
+  secondary: true
+visibility: {  }

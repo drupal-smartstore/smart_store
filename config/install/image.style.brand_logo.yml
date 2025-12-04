@@ -1,0 +1,14 @@
+uuid: 1855df50-69e9-4cac-8d7e-47f57d969d56
+langcode: en
+status: true
+dependencies: {  }
+name: brand_logo
+label: 'Brand Logo'
+effects:
+  0082359e-7d59-4b30-aee2-c0fd713b00a5:
+    uuid: 0082359e-7d59-4b30-aee2-c0fd713b00a5
+    id: image_resize
+    weight: 2
+    data:
+      width: 178
+      height: 72

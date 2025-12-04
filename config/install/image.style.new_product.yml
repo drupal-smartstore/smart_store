@@ -1,0 +1,23 @@
+uuid: 3353ee36-1eae-4804-9ddd-21417a31ad4c
+langcode: en
+status: true
+dependencies: {  }
+name: new_product
+label: 'New Product'
+effects:
+  6f899e30-73a1-4234-8205-0d70f0c92068:
+    uuid: 6f899e30-73a1-4234-8205-0d70f0c92068
+    id: image_scale
+    weight: 2
+    data:
+      width: 350
+      height: null
+      upscale: false
+  673f35d8-192d-4b92-b2bf-dde14db7c4f0:
+    uuid: 673f35d8-192d-4b92-b2bf-dde14db7c4f0
+    id: image_scale
+    weight: 2
+    data:
+      width: null
+      height: 350
+      upscale: false

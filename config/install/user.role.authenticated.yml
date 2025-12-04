@@ -1,0 +1,45 @@
+uuid: ccf79f5b-5bf5-42e1-a3d9-3cae02472a6c
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.basic_html
+  module:
+    - comment
+    - commerce_checkout
+    - commerce_order
+    - commerce_product
+    - commerce_promotion
+    - contact
+    - file
+    - filter
+    - fivestar
+    - flag
+    - search
+    - shortcut
+    - simplenews
+    - system
+_core:
+  default_config_hash: cFrlqjtkTfvY3RGccjJkPf1SGIfJ942IrxTLWAO4mgA
+id: authenticated
+label: 'Customer (Authenticated)'
+weight: 1
+is_admin: false
+permissions:
+  - 'access checkout'
+  - 'access comments'
+  - 'access content'
+  - 'access shortcuts'
+  - 'access site-wide contact form'
+  - 'delete own files'
+  - 'flag wishlist'
+  - 'post comments'
+  - 'rate content'
+  - 'search content'
+  - 'skip comment approval'
+  - 'subscribe to newsletters'
+  - 'unflag wishlist'
+  - 'use text format basic_html'
+  - 'view commerce_product'
+  - 'view commerce_promotion'
+  - 'view own commerce_order'

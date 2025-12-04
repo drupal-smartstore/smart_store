@@ -1,0 +1,52 @@
+_meta:
+  version: '1.0'
+  entity_type: user
+  uuid: 9f0c0dd9-891d-4c3a-a37e-a4b1f5476998
+  default_langcode: en
+default:
+  preferred_langcode:
+    -
+      value: en
+  name:
+    -
+      value: sm
+  pass:
+    -
+      value: $2y$10$iloilCzbKTNuZLHOEwbMNOBrGVbk0MS3mYc394F7vf0tjF6UnzEiS
+      existing: ''
+      pre_hashed: false
+  mail:
+    -
+      value: sm@example.com
+  timezone:
+    -
+      value: Asia/Kolkata
+  status:
+    -
+      value: true
+  created:
+    -
+      value: 1722410809
+  access:
+    -
+      value: 1732633794
+  login:
+    -
+      value: 1732633346
+  roles:
+    -
+      target_id: store_manager
+  path:
+    -
+      alias: ''
+      langcode: en
+      pathauto: 1
+  field_last_password_reset:
+    -
+      value: '2024-11-26T15:03:01'
+  field_password_expiration:
+    -
+      value: false
+  field_pending_expire_sent:
+    -
+      value: 0

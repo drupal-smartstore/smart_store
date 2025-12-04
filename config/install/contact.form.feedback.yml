@@ -1,0 +1,15 @@
+uuid: 97199a2b-5a2b-4745-a18c-de8b0bac518a
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: vymHlgJy26BuI5GGj9-IXjwR3dRC5C0tij4BpWJnoqw
+id: feedback
+label: 'Contact Us'
+recipients:
+  - jitendra.verma@tothenew.com
+  - pankaj.bhojwani@tothenew.com
+reply: ''
+weight: 0
+message: 'Your message has been sent.'
+redirect: ''

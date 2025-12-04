@@ -1,0 +1,24 @@
+uuid: ca6aa0a7-190f-4ad1-965a-fbcceb6342ee
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.clothing
+    - field.storage.commerce_product.body
+  module:
+    - text
+id: commerce_product.clothing.body
+field_name: body
+entity_type: commerce_product
+bundle: clothing
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: null
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

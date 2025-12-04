@@ -1,0 +1,55 @@
+_meta:
+  version: '1.0'
+  entity_type: user
+  uuid: 169f788c-429a-4b95-8b96-4351603de5db
+  default_langcode: en
+default:
+  preferred_langcode:
+    -
+      value: en
+  preferred_admin_langcode:
+    -
+      value: en
+  name:
+    -
+      value: suman1
+  pass:
+    -
+      value: $2y$10$YE2YyoZLFv68WWX0TmqSbeE30Ughr6d8a58n8AYRdjRkju5GghNrK
+      existing: ''
+      pre_hashed: false
+  mail:
+    -
+      value: muskankumari060390@gmail.com
+  timezone:
+    -
+      value: Asia/Kolkata
+  status:
+    -
+      value: true
+  created:
+    -
+      value: 1732088413
+  access:
+    -
+      value: 1732088636
+  login:
+    -
+      value: 1732088771
+  init:
+    -
+      value: muskankumari060390@gmail.com
+  path:
+    -
+      alias: ''
+      langcode: en
+      pathauto: 1
+  field_last_password_reset:
+    -
+      value: '2024-11-20T07:44:57'
+  field_password_expiration:
+    -
+      value: false
+  field_pending_expire_sent:
+    -
+      value: 0

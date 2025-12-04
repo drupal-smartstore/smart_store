@@ -1,0 +1,16 @@
+pop_up_type: modal_dialog
+include_cart_button: true
+cart_button_text: ''
+include_checkout_button: false
+checkout_button_text: ''
+include_close_button: false
+close_button_text: ''
+success_message: ''
+cart_link_text: ''
+use_twig_template: false
+ajax_modal_title: 'Shopping Cart'
+ajax_modal_width: '400'
+ajax_modal_height: '300'
+colorbox_width: '400'
+colorbox_height: '300'
+enable_variation_cart_form_ajax: null

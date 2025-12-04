@@ -1,0 +1,25 @@
+uuid: 9d749faa-a6fc-404e-be47-ecf51f3ae6ac
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.main
+  module:
+    - system
+  theme:
+    - vitoria
+id: vitoria_mainnavigation
+theme: vitoria
+region: primary_menu
+weight: -12
+provider: null
+plugin: 'system_menu_block:main'
+settings:
+  id: 'system_menu_block:main'
+  label: 'Main navigation'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility: {  }

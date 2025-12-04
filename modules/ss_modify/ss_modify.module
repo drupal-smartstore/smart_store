@@ -1,0 +1,107 @@
+<?php
+
+/**
+ * @file
+ * Provides hooks and form alterations for the ss_modify module.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_form_alter().
+ */
+function ss_modify_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  // Check for the specific form.
+  if (strpos($form_id, 'node_') === 0) {
+    foreach ($form as $key => &$element) {
+      if (is_array($element) && isset($element['#type']) && $element['#type'] === 'text_format') {
+        if (!empty($element['format']['#description'])) {
+          $guidelines = $element['format']['#description'];
+          $element['value']['#attributes']['title'] = $guidelines;
+          unset($element['format']['#description']);
+        }
+      }
+    }
+  }
+  elseif ($form_id == 'views_form_content_page_1') {
+    // Remove action elements for Content Managers.
+    $current_user = \Drupal::currentUser();
+    // Check if the actions element exists.
+    if (!in_array('administrator', $current_user->getRoles())) {
+      if (isset($form['header']['node_bulk_form']['action'])) {
+
+        // Remove the 'make sticky' action.
+        if (isset($form['header']['node_bulk_form']['action']['#options']['node_make_sticky_action'])) {
+          unset($form['header']['node_bulk_form']['action']['#options']['node_make_sticky_action']);
+        }
+
+        // Remove the 'promote' action.
+        if (isset($form['header']['node_bulk_form']['action']['#options']['node_promote_action'])) {
+          unset($form['header']['node_bulk_form']['action']['#options']['node_promote_action']);
+        }
+
+        // Remove the 'save' action.
+        if (isset($form['header']['node_bulk_form']['action']['#options']['node_save_action'])) {
+          unset($form['header']['node_bulk_form']['action']['#options']['node_save_action']);
+        }
+
+        // Remove the 'unpromote' action.
+        if (isset($form['header']['node_bulk_form']['action']['#options']['node_unpromote_action'])) {
+          unset($form['header']['node_bulk_form']['action']['#options']['node_unpromote_action']);
+        }
+
+        // Remove the 'alias' action.
+        if (isset($form['header']['node_bulk_form']['action']['#options']['pathauto_update_alias_node'])) {
+          unset($form['header']['node_bulk_form']['action']['#options']['pathauto_update_alias_node']);
+        }
+
+        // Remove the 'simplenews send' action.
+        if (isset($form['header']['node_bulk_form']['action']['#options']['simplenews_send_action'])) {
+          unset($form['header']['node_bulk_form']['action']['#options']['simplenews_send_action']);
+        }
+
+        // Remove the 'simplenews stop' action.
+        if (isset($form['header']['node_bulk_form']['action']['#options']['simplenews_stop_action'])) {
+          unset($form['header']['node_bulk_form']['action']['#options']['simplenews_stop_action']);
+        }
+
+        // Remove the 'make unsticky' action.
+        if (isset($form['header']['node_bulk_form']['action']['#options']['node_make_unsticky_action'])) {
+          unset($form['header']['node_bulk_form']['action']['#options']['node_make_unsticky_action']);
+        }
+
+      }
+    }
+  }
+}
+
+/**
+ * Custom submit handler for the login form.
+ */
+function ss_modify_user_login_redirect(&$form, FormStateInterface $form_state) {
+  // Customer user redirect to front page.
+  $account = \Drupal::currentUser();
+  if ($account->isAuthenticated()) {
+    $form_state->setRedirect('<front>');
+  }
+}
+
+/**
+ * Redirect to the login page after form submission.
+ */
+function ss_modify_user_register_redirect(&$form, FormStateInterface $form_state) {
+  $form_state->setRedirect('user.login');
+}
+
+/**
+ * Implements hook_theme().
+ */
+function ss_modify_theme() {
+  return [
+    'admin_dashboard_page_template' => [
+      'variables' => [
+        'data' => NULL,
+      ],
+    ],
+  ];
+}

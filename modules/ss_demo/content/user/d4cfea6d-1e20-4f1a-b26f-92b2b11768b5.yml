@@ -1,0 +1,58 @@
+_meta:
+  version: '1.0'
+  entity_type: user
+  uuid: d4cfea6d-1e20-4f1a-b26f-92b2b11768b5
+  default_langcode: en
+default:
+  preferred_langcode:
+    -
+      value: en
+  preferred_admin_langcode:
+    -
+      value: en
+  name:
+    -
+      value: cm1
+  pass:
+    -
+      value: $2y$10$dzm/cPNoeov0pNs1kzeLPuOrsyxcbUSNNjlmBBkqmoaiPIjExd3ma
+      existing: ''
+      pre_hashed: false
+  mail:
+    -
+      value: cm1@abcabc.coj
+  timezone:
+    -
+      value: Asia/Kolkata
+  status:
+    -
+      value: true
+  created:
+    -
+      value: 1732536018
+  access:
+    -
+      value: 1732536552
+  login:
+    -
+      value: 1732536665
+  init:
+    -
+      value: cm1@abcabc.coj
+  roles:
+    -
+      target_id: content_manager
+  path:
+    -
+      alias: ''
+      langcode: en
+      pathauto: 1
+  field_last_password_reset:
+    -
+      value: '2024-11-25T12:00:33'
+  field_password_expiration:
+    -
+      value: false
+  field_pending_expire_sent:
+    -
+      value: 0

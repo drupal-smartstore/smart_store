@@ -1,0 +1,106 @@
+uuid: 12c2005d-abad-43aa-9d7f-786ea9871898
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.clothing
+    - field.field.commerce_product.clothing.body
+    - field.field.commerce_product.clothing.field_featured
+    - field.field.commerce_product.clothing.field_image
+    - field.field.commerce_product.clothing.field_product_brand
+    - field.field.commerce_product.clothing.field_product_categories
+    - field.field.commerce_product.clothing.field_rating
+    - field.field.commerce_product.clothing.field_short_description
+  module:
+    - commerce_ajax_atc
+    - commerce_product
+    - fivestar
+    - imagezoom
+    - text
+id: commerce_product.clothing.default
+targetEntityType: commerce_product
+bundle: clothing
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_image:
+    type: imagezoom
+    label: hidden
+    settings:
+      imagezoom_zoom_type: window
+      imagezoom_display_style: ''
+      imagezoom_zoom_style: ''
+      imagezoom_disable: false
+      imagezoom_disable_width: null
+      imagezoom_additional: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_product_brand:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_product_categories:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_rating:
+    type: fivestar_stars
+    label: hidden
+    settings:
+      text_format: none
+      display_format: average
+      fivestar_widget: basic
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_short_description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  flag_wishlist:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  variations:
+    type: commerce_add_to_cart
+    label: hidden
+    settings:
+      combine: true
+    third_party_settings:
+      commerce_ajax_atc:
+        enable_ajax: true
+    weight: 3
+    region: content
+hidden:
+  created: true
+  field_featured: true
+  search_api_excerpt: true
+  stores: true
+  uid: true

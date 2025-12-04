@@ -1,0 +1,53 @@
+uuid: a8418e18-65a4-4d76-b9b0-820a74b3023a
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.article
+    - node.type.page
+    - node.type.simplenews_issue
+  module:
+    - comment
+    - commerce_product
+    - node
+    - path
+    - system
+    - toolbar
+id: content_manager
+label: 'Content Manager'
+weight: 5
+is_admin: null
+permissions:
+  - 'access comments'
+  - 'access content overview'
+  - 'access toolbar'
+  - 'administer nodes'
+  - 'create article content'
+  - 'create page content'
+  - 'create simplenews_issue content'
+  - 'create url aliases'
+  - 'delete all revisions'
+  - 'delete any article content'
+  - 'delete any clothing commerce_product'
+  - 'delete any default commerce_product'
+  - 'delete any electronics commerce_product'
+  - 'delete any page content'
+  - 'delete any simplenews_issue content'
+  - 'delete article revisions'
+  - 'delete commerce_product_attribute'
+  - 'delete own article content'
+  - 'delete own clothing commerce_product'
+  - 'delete own default commerce_product'
+  - 'delete own electronics commerce_product'
+  - 'delete own page content'
+  - 'delete own simplenews_issue content'
+  - 'delete page revisions'
+  - 'delete simplenews_issue revisions'
+  - 'edit any article content'
+  - 'edit any page content'
+  - 'edit any simplenews_issue content'
+  - 'edit own comments'
+  - 'post comments'
+  - 'skip comment approval'
+  - 'view all revisions'
+  - 'view the administration theme'

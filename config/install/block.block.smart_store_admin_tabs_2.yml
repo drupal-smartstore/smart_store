@@ -1,0 +1,27 @@
+uuid: 3826c1f8-ddd8-4c3a-9734-e30a99a0070c
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_class
+    - system
+  theme:
+    - smart_store_admin
+id: smart_store_admin_tabs_2
+theme: smart_store_admin
+region: pre_content
+weight: -5
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'primary tabs'
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: false
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: ''
