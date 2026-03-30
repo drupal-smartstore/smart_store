@@ -1,6 +1,6 @@
 name: Smart Store
 type: profile
-core_version_requirement: ^10
+core_version_requirement: ^10 || ^11
 description: "The fastest way to start building on Drupal Smart Store."
 distribution:
   name: "Smart Store"
@@ -25,7 +25,7 @@ dependencies:
   - commerce_store
   - commerce_payment
   - commerce_promotion
-
+  - commerce_stock
   # Contrib
 
 # Module installed during profile install, but can be uninstalled later.
@@ -110,6 +110,7 @@ install:
   - toolbar_always_vertical
   - ss_modify
   - ss_invoice
+  - ss_dashboard
 
 themes:
   - vitoria

@@ -8,6 +8,55 @@
 use Drupal\Core\Form\FormStateInterface;
 
 /**
+ * Implements hook_page_attachments().
+ */
+function ss_modify_page_attachments(array &$attachments) {
+  $messenger = \Drupal::messenger();
+  $state = \Drupal::state();
+
+  // Only act on the front page (works with language prefixes and custom front).
+  if (!\Drupal::service('path.matcher')->isFrontPage()) {
+    return;
+  }
+
+  $status_messages = $messenger->messagesByType('status');
+  if (empty($status_messages)) {
+    return;
+  }
+
+  $should_clear = (bool) $state->get('smart_store.clear_install_status_messages');
+
+  // if the state flag is missing for any reason, only clear status
+  // messages that look like install-time output.
+  if (!$should_clear) {
+    $needles = [
+      'Thanks for installing',
+      'translation file imported',
+      'translations were added',
+      'translations were updated',
+      'translations were removed',
+      'configuration was successfully updated',
+      'Congratulations, you installed Smart Store',
+      'Congratulations, you uninstalled Smart Store',
+    ];
+    foreach ($status_messages as $message) {
+      $text = strip_tags((string) $message);
+      foreach ($needles as $needle) {
+        if (stripos($text, $needle) !== FALSE) {
+          $should_clear = TRUE;
+          break 2;
+        }
+      }
+    }
+  }
+
+  if ($should_clear) {
+    $messenger->deleteByType('status');
+    $state->delete('smart_store.clear_install_status_messages');
+  }
+}
+
+/**
  * Implements hook_form_alter().
  */
 function ss_modify_form_alter(&$form, FormStateInterface $form_state, $form_id) {
