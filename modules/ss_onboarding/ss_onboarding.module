@@ -1,0 +1,30 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @file
+ * Primary module hooks for Smart Store onboarding.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function ss_onboarding_theme(): array {
+  return [
+    'ss_onboarding_chooser' => [
+      'variables' => ['modes' => []],
+      'template' => 'ss-onboarding-chooser',
+    ],
+  ];
+}
+
+/**
+ * Implements hook_help().
+ */
+function ss_onboarding_help(string $route_name): string {
+  if ($route_name === 'ss_onboarding.chooser' || $route_name === 'ss_onboarding.import') {
+    return (string) t('Upload CSV files per entity type. Empty uploads are skipped. Gift cards are imported as promotions with <code>offer_type=gift_card_fixed</code> and matching coupons. Payment card numbers are never imported.');
+  }
+  return '';
+}

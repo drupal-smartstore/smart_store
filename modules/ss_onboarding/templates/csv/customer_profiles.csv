@@ -1,0 +1,2 @@
+external_id,user_external_id,country_code,administrative_area,locality,postal_code,address_line1,address_line2,given_name,family_name,organization,tax_number_type,tax_number
+profile_jane,user_jane,US,NY,New York,10001,123 Commerce St,,Jane,Doe,,other,

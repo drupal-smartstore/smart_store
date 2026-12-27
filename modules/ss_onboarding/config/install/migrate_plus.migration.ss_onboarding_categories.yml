@@ -1,0 +1,33 @@
+id: ss_onboarding_categories
+label: 'Onboarding: categories'
+migration_group: smart_store_onboarding
+migration_tags:
+  - 'Smart Store Onboarding'
+source:
+  plugin: ss_onboarding_csv
+  template: categories
+  header_offset: 0
+  ids:
+    - external_id
+process:
+  vid:
+    plugin: default_value
+    default_value: product_categories
+  name: name
+  field_popular:
+    plugin: ss_onboarding_boolean
+    source: popular
+  parent:
+    -
+      plugin: migration_lookup
+      migration: ss_onboarding_categories
+      source: parent_external_id
+    -
+      plugin: default_value
+      default_value: 0
+  field_categories_logo:
+    plugin: ss_onboarding_download_file
+    source: image_url
+destination:
+  plugin: 'entity:taxonomy_term'
+migration_dependencies: {}

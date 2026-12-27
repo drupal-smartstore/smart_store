@@ -1,0 +1,52 @@
+id: ss_onboarding_variations
+label: 'Onboarding: variations'
+migration_group: smart_store_onboarding
+migration_tags:
+  - 'Smart Store Onboarding'
+source:
+  plugin: ss_onboarding_csv
+  template: variations
+  header_offset: 0
+  ids:
+    - external_id
+process:
+  type: bundle
+  sku: sku
+  title: title
+  status:
+    plugin: ss_onboarding_boolean
+    source: status
+  uid:
+    plugin: default_value
+    default_value: 1
+  product_id:
+    plugin: migration_lookup
+    migration: ss_onboarding_products
+    source: product_external_id
+  price/number: price_number
+  price/currency_code: price_currency
+  attribute_color/target_id:
+    -
+      plugin: migration_lookup
+      migration: ss_onboarding_attribute_values
+      source: attribute_color_external_id
+    -
+      plugin: skip_on_empty
+      method: process
+  attribute_size/target_id:
+    -
+      plugin: migration_lookup
+      migration: ss_onboarding_attribute_values
+      source: attribute_size_external_id
+    -
+      plugin: skip_on_empty
+      method: process
+  field_image:
+    plugin: ss_onboarding_download_file
+    source: image_url
+  field_stock_level/value: stock_level
+destination:
+  plugin: 'entity:commerce_product_variation'
+migration_dependencies:
+  required:
+    - ss_onboarding_products

@@ -1,0 +1,3 @@
+external_id,promotion_external_id,code,usage_limit
+coupon_welcome,promo_welcome,WELCOME10,100
+coupon_gift,promo_gift_card,GIFT50,1

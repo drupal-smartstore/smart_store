@@ -45,7 +45,6 @@ default:
     -
       value: '<p>Affordable, high-quality, and long-lasting everyday clothing you can rely on. Our line of women’s must-haves includes polo shirts, chino pants, classic-fit shorts, casual button-downs, and crew-neck tees. Our consistent sizing takes the guesswork out of shopping, and each piece is put to the test to maintain the highest standards in quality and comfort.</p><ul><li>56% Cotton, 44% Polyester</li><li>Imported</li><li>Machine Wash</li><li>This soft terry cotton hooded sweatshirt is a go-to layer for workouts and lounging</li><li>Stripe on front chest, kangaroo pocket</li><li>Everyday made better: we listen to customer feedback and fine-tune every detail to ensure quality, fit, and comfort</li></ul>'
       format: full_html
-      summary: ''
   field_featured:
     -
       value: true

@@ -1,5 +1,6 @@
 {
     "name": "smartstore/smart_store",
+    "version": "dev-main",
     "description": "Drupal Commerce related projects maintained by smart store.",
     "type": "drupal-profile",
     "license": "GPL-2.0-or-later",
@@ -58,6 +59,9 @@
         "drupal/kart": "^1.0",
         "drupal/login_redirect_per_role": "^1.11",
         "drupal/menu_per_role": "^1.8",
+        "drupal/migrate_plus": "^6.0",
+        "drupal/migrate_source_csv": "^3.7",
+        "drupal/migrate_tools": "^6.0",
         "drupal/password_policy": "^4.0",
         "drupal/phone_international": "^4.0",
         "drupal/search_api": "^1.40",

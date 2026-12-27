@@ -1,0 +1,12 @@
+<div class="ss-onboarding-chooser">
+  <p class="ss-onboarding-chooser-lead">{{ 'Choose how your business is set up. You can upload CSVs on the next screen; Validate, Test migration, and Onboard work the same for every option.'|t }}</p>
+  <div class="ss-onboarding-chooser-grid">
+    {% for mode in modes %}
+      <a href="{{ mode.url }}" class="ss-onboarding-card">
+        <span class="ss-onboarding-card-label">{{ mode.title }}</span>
+        <p class="ss-onboarding-card-desc">{{ mode.description }}</p>
+        <span class="ss-onboarding-card-cta">{{ 'Continue'|t }} →</span>
+      </a>
+    {% endfor %}
+  </div>
+</div>

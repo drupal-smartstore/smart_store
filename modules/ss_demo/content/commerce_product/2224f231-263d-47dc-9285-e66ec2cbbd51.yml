@@ -45,7 +45,6 @@ default:
     -
       value: '<p>Women Black Dungaree</p>'
       format: basic_html
-      summary: ''
   field_featured:
     -
       value: false

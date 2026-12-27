@@ -42,7 +42,6 @@ default:
     -
       value: '<ul><li>100% Cotton</li><li>Imported</li><li>Machine Wash</li><li>This weekend-perfect casual button-front shirt in a plaid flannel fabric features a soft feel and maximum comfort</li><li>Rounded hem, single-button barrel cuffs, single chest pocket</li><li>Slim fit: closer-fitting in the chest, slightly tapered through the waist for a tailored look</li></ul>'
       format: full_html
-      summary: ''
   field_featured:
     -
       value: false

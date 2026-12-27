@@ -1,0 +1,2 @@
+external_id,name,mail,default_currency,timezone,country_code,administrative_area,locality,postal_code,address_line1,address_line2,is_default
+store_main,Main Store,store@example.com,USD,America/New_York,US,NY,New York,10001,123 Commerce St,,1

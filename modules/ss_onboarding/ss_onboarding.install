@@ -1,0 +1,135 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @file
+ * Install hooks for the ss_onboarding module.
+ */
+
+use Drupal\user\Entity\Role;
+
+/**
+ * Implements hook_schema().
+ */
+function ss_onboarding_schema(): array {
+  $schema['ss_onboarding_run'] = [
+    'description' => 'Stores Smart Store onboarding run metadata.',
+    'fields' => [
+      'run_id' => [
+        'description' => 'Unique run identifier (UUID).',
+        'type' => 'varchar',
+        'length' => 128,
+        'not null' => TRUE,
+      ],
+      'uid' => [
+        'description' => 'User who started the run.',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+      'mode' => [
+        'description' => 'Run mode: validate, test, or full.',
+        'type' => 'varchar',
+        'length' => 32,
+        'not null' => TRUE,
+      ],
+      'store_mode' => [
+        'description' => 'Store architecture: single, multiple, or franchise.',
+        'type' => 'varchar',
+        'length' => 32,
+        'not null' => TRUE,
+        'default' => '',
+      ],
+      'status' => [
+        'description' => 'Run status: pending, running, completed, failed.',
+        'type' => 'varchar',
+        'length' => 32,
+        'not null' => TRUE,
+      ],
+      'created' => [
+        'description' => 'Unix timestamp when the run was created.',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'updated' => [
+        'description' => 'Unix timestamp when the run was last updated.',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'file_manifest' => [
+        'description' => 'JSON map of migration ID to CSV URI.',
+        'type' => 'text',
+        'size' => 'big',
+        'not null' => FALSE,
+      ],
+      'summary' => [
+        'description' => 'JSON per-migration import summary.',
+        'type' => 'text',
+        'size' => 'big',
+        'not null' => FALSE,
+      ],
+    ],
+    'primary key' => ['run_id'],
+    'indexes' => [
+      'uid' => ['uid'],
+      'created' => ['created'],
+    ],
+  ];
+
+  return $schema;
+}
+
+/**
+ * Implements hook_install().
+ */
+function ss_onboarding_install(): void {
+  $role = Role::load('store_manager');
+  if ($role && !$role->hasPermission('administer smart store onboarding')) {
+    $role->grantPermission('administer smart store onboarding');
+    $role->save();
+  }
+}
+
+/**
+ * Clears blocking migration dependency chains (order is enforced in code).
+ */
+function ss_onboarding_update_10002(): void {
+  $configs = [
+    'migrate_plus.migration.ss_onboarding_categories',
+    'migrate_plus.migration.ss_onboarding_brands',
+    'migrate_plus.migration.ss_onboarding_attribute_values',
+    'migrate_plus.migration.ss_onboarding_products',
+    'migrate_plus.migration.ss_onboarding_users',
+    'migrate_plus.migration.ss_onboarding_promotions',
+    'migrate_plus.migration.ss_onboarding_orders',
+    'migrate_plus.migration.ss_onboarding_carts',
+  ];
+  foreach ($configs as $name) {
+    $config = \Drupal::configFactory()->getEditable($name);
+    if ($config->isNew()) {
+      continue;
+    }
+    $config->set('migration_dependencies', []);
+    $config->save();
+  }
+}
+
+/**
+ * Add store_mode column to onboarding runs.
+ */
+function ss_onboarding_update_10001(): void {
+  $schema = \Drupal::database()->schema();
+  if ($schema->tableExists('ss_onboarding_run') && !$schema->fieldExists('ss_onboarding_run', 'store_mode')) {
+    $schema->addField('ss_onboarding_run', 'store_mode', [
+      'description' => 'Store architecture: single, multiple, or franchise.',
+      'type' => 'varchar',
+      'length' => 32,
+      'not null' => TRUE,
+      'default' => '',
+    ]);
+  }
+}

@@ -1,0 +1,32 @@
+id: ss_onboarding_store
+label: 'Onboarding: store'
+migration_group: smart_store_onboarding
+migration_tags:
+  - 'Smart Store Onboarding'
+source:
+  plugin: ss_onboarding_csv
+  template: store
+  header_offset: 0
+  ids:
+    - external_id
+process:
+  name: name
+  mail: mail
+  default_currency/target_id: default_currency
+  timezone:
+    plugin: default_value
+    source: timezone
+    default_value: UTC
+  address/country_code: country_code
+  address/administrative_area: administrative_area
+  address/locality: locality
+  address/postal_code: postal_code
+  address/address_line1: address_line1
+  address/address_line2: address_line2
+  is_default:
+    plugin: ss_onboarding_boolean
+    source: is_default
+destination:
+  plugin: 'entity:commerce_store'
+  default_bundle: online
+migration_dependencies: {}

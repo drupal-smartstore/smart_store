@@ -47,7 +47,6 @@ default:
     -
       value: '<p>Dell 14 3000 Core i3 7th Gen - (4 GB/1 TB HDD/Windows 10 Home) inspiron3481 Laptop</p>'
       format: basic_html
-      summary: ''
   field_featured:
     -
       value: false

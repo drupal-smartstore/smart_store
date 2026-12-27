@@ -1,0 +1,38 @@
+services:
+  ss_onboarding.single_store_exporter:
+    class: Drupal\ss_onboarding\SingleStoreExporter
+    arguments:
+      - '@file_system'
+
+  ss_onboarding.product_catalog_splitter:
+    class: Drupal\ss_onboarding\ProductCatalogCsvSplitter
+    arguments:
+      - '@file_system'
+
+  ss_onboarding.run_manager:
+    class: Drupal\ss_onboarding\OnboardingRunManager
+    arguments:
+      - '@database'
+      - '@current_user'
+      - '@datetime.time'
+      - '@file_system'
+      - '@ss_onboarding.product_catalog_splitter'
+      - '@ss_onboarding.single_store_exporter'
+
+  ss_onboarding.csv_validator:
+    class: Drupal\ss_onboarding\CsvValidator
+
+  ss_onboarding.migration_orchestrator:
+    class: Drupal\ss_onboarding\MigrationOrchestrator
+    arguments:
+      - '@plugin.manager.migration'
+      - '@ss_onboarding.run_manager'
+      - '@state'
+      - '@entity_type.manager'
+      - '@search_api.index_task_manager'
+      - '@logger.channel.ss_onboarding'
+      - '@lock'
+
+  logger.channel.ss_onboarding:
+    parent: logger.channel_base
+    arguments: ['ss_onboarding']

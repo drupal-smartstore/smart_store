@@ -1,0 +1,3 @@
+external_id,email,username,password,roles,contact_number
+user_jane,jane@example.com,jane,,customer,
+user_admin,admin@example.com,storeadmin,,store_manager,

@@ -1,0 +1,24 @@
+ss_onboarding.chooser:
+  path: '/admin/commerce/onboarding'
+  defaults:
+    _controller: '\Drupal\ss_onboarding\Controller\StoreModeChooserController::chooser'
+    _title: 'Store onboarding'
+  requirements:
+    _permission: 'administer smart store onboarding'
+
+ss_onboarding.import:
+  path: '/admin/commerce/onboarding/import/{store_mode}'
+  defaults:
+    _form: '\Drupal\ss_onboarding\Form\StoreOnboardingForm'
+    _title: 'Import store data'
+  requirements:
+    _permission: 'administer smart store onboarding'
+    store_mode: 'single|multiple|franchise'
+
+ss_onboarding.template_download:
+  path: '/admin/commerce/onboarding/template/{template}'
+  defaults:
+    _controller: '\Drupal\ss_onboarding\Controller\TemplateDownloadController::download'
+  requirements:
+    _permission: 'administer smart store onboarding'
+    template: 'store|product_catalog|categories|brands|attribute_values|products|variations|users|customer_profiles|promotions|coupons|orders|order_items|carts'

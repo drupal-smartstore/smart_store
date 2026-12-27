@@ -45,7 +45,6 @@ default:
     -
       value: '<p>Skinny Women Grey Jeans</p>'
       format: basic_html
-      summary: ''
   field_featured:
     -
       value: true

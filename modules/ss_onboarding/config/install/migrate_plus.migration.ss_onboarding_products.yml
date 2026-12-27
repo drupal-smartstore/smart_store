@@ -1,0 +1,64 @@
+id: ss_onboarding_products
+label: 'Onboarding: products'
+migration_group: smart_store_onboarding
+migration_tags:
+  - 'Smart Store Onboarding'
+source:
+  plugin: ss_onboarding_csv
+  template: products
+  header_offset: 0
+  ids:
+    - external_id
+process:
+  type: bundle
+  title: title
+  status:
+    plugin: ss_onboarding_boolean
+    source: status
+  uid:
+    plugin: default_value
+    default_value: 1
+  stores:
+    -
+      plugin: migration_lookup
+      migration: ss_onboarding_store
+      source: store_external_id
+    -
+      plugin: ss_onboarding_wrap_target_id
+  body/value: body
+  body/format:
+    plugin: default_value
+    default_value: basic_html
+  field_featured:
+    plugin: ss_onboarding_boolean
+    source: featured
+  field_short_description: short_description
+  field_product_brand/target_id:
+    -
+      plugin: migration_lookup
+      migration: ss_onboarding_brands
+      source: brand_external_id
+    -
+      plugin: skip_on_empty
+      method: process
+  categories_list:
+    plugin: explode
+    source: categories_external_ids
+    delimiter: '|'
+  field_product_categories:
+    plugin: sub_process
+    source: '@categories_list'
+    process:
+      target_id:
+        plugin: migration_lookup
+        migration: ss_onboarding_categories
+  field_image:
+    plugin: ss_onboarding_download_file
+    source: image_url
+  path/alias: path_alias
+  path/pathauto:
+    plugin: default_value
+    default_value: 0
+destination:
+  plugin: 'entity:commerce_product'
+migration_dependencies: {}

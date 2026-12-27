@@ -1,0 +1,2 @@
+external_id,order_external_id,sku,quantity,unit_price_number,unit_price_currency
+item_1,order_1001,SHIRT-M,1,19.99,USD

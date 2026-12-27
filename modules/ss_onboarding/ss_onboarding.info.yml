@@ -1,0 +1,22 @@
+name: 'Smart Store Onboarding'
+type: module
+description: 'CSV-based store onboarding with Migrate pipeline and admin UI.'
+core_version_requirement: ^10 || ^11
+package: Smart Store
+dependencies:
+  - migrate_plus:migrate_plus
+  - migrate_tools:migrate_tools
+  - migrate_source_csv:migrate_source_csv
+  - commerce:commerce
+  - commerce_store:commerce_store
+  - commerce_product:commerce_product
+  - commerce_order:commerce_order
+  - commerce_promotion:commerce_promotion
+  - commerce_stock:commerce_stock
+  - commerce_stock:commerce_stock_local
+  - commerce_stock:commerce_stock_field
+  - profile:profile
+  - taxonomy:taxonomy
+  - path:path
+  - file:file
+  - search_api:search_api

@@ -1,0 +1,27 @@
+id: ss_onboarding_users
+label: 'Onboarding: users'
+migration_group: smart_store_onboarding
+migration_tags:
+  - 'Smart Store Onboarding'
+source:
+  plugin: ss_onboarding_csv
+  template: users
+  header_offset: 0
+  ids:
+    - external_id
+process:
+  name: username
+  mail: email
+  pass:
+    plugin: ss_onboarding_password
+    source: password
+  status:
+    plugin: default_value
+    default_value: 1
+  roles:
+    plugin: explode
+    source: roles
+    delimiter: '|'
+destination:
+  plugin: 'entity:user'
+migration_dependencies: {}

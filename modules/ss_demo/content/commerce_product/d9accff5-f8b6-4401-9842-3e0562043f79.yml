@@ -45,7 +45,6 @@ default:
     -
       value: '<h2>Nokia X30 5G 8/256 GB</h2>'
       format: basic_html
-      summary: ''
   field_featured:
     -
       value: false

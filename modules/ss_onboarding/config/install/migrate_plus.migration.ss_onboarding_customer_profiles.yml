@@ -1,0 +1,42 @@
+id: ss_onboarding_customer_profiles
+label: 'Onboarding: customer profiles'
+migration_group: smart_store_onboarding
+migration_tags:
+  - 'Smart Store Onboarding'
+source:
+  plugin: ss_onboarding_csv
+  template: customer_profiles
+  header_offset: 0
+  ids:
+    - external_id
+process:
+  type:
+    plugin: default_value
+    default_value: customer
+  uid:
+    plugin: migration_lookup
+    migration: ss_onboarding_users
+    source: user_external_id
+  is_default:
+    plugin: default_value
+    default_value: 1
+  address/country_code: country_code
+  address/administrative_area: administrative_area
+  address/locality: locality
+  address/postal_code: postal_code
+  address/address_line1: address_line1
+  address/address_line2: address_line2
+  address/given_name: given_name
+  address/family_name: family_name
+  address/organization: organization
+  tax_number/type:
+    plugin: default_value
+    source: tax_number_type
+    default_value: other
+  tax_number/value: tax_number
+destination:
+  plugin: 'entity:profile'
+  default_bundle: customer
+migration_dependencies:
+  required:
+    - ss_onboarding_users

@@ -1,0 +1,9 @@
+onboarding_form:
+  css:
+    theme:
+      css/onboarding-form.css: {}
+
+chooser:
+  css:
+    theme:
+      css/onboarding-chooser.css: {}

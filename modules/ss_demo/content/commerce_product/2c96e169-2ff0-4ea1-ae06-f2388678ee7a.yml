@@ -38,7 +38,6 @@ default:
     -
       value: '<p>Dell 14 3000 Core i3 7th Gen - (4 GB/1 TB HDD/Linux) inspiron 3481 Laptop</p>'
       format: basic_html
-      summary: ''
   field_featured:
     -
       value: true

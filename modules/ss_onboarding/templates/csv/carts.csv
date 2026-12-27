@@ -1,0 +1,2 @@
+external_id,order_number,store_external_id,user_external_id,customer_email
+cart_1,CART-1,store_main,user_jane,jane@example.com

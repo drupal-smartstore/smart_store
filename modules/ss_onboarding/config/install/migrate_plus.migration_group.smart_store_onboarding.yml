@@ -1,0 +1,6 @@
+id: smart_store_onboarding
+label: 'Smart Store onboarding'
+description: 'CSV imports for Smart Store site onboarding.'
+source_type: 'CSV'
+module: ss_onboarding
+shared_configuration: null

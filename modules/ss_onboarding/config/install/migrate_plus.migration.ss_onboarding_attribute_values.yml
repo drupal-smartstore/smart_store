@@ -1,0 +1,18 @@
+id: ss_onboarding_attribute_values
+label: 'Onboarding: attribute values'
+migration_group: smart_store_onboarding
+migration_tags:
+  - 'Smart Store Onboarding'
+source:
+  plugin: ss_onboarding_csv
+  template: attribute_values
+  header_offset: 0
+  ids:
+    - external_id
+process:
+  type: attribute_id
+  name: name
+  field_color_code/color: color_code
+destination:
+  plugin: 'entity:commerce_product_attribute_value'
+migration_dependencies: {}

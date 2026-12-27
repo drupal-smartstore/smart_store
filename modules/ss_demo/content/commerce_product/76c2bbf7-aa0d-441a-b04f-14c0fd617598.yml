@@ -41,7 +41,6 @@ default:
     -
       value: '<p>Apple MacBook Air Core i5 8th Gen - (8 GB/256 GB SSD/Mac OS Mojave) A1932</p>'
       format: basic_html
-      summary: ''
   field_featured:
     -
       value: false

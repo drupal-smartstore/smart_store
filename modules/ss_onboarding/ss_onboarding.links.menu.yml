@@ -1,0 +1,6 @@
+ss_onboarding.form:
+  title: 'Store onboarding'
+  route_name: ss_onboarding.chooser
+  parent: commerce.admin_commerce
+  description: 'Import store data from CSV templates.'
+  weight: 50

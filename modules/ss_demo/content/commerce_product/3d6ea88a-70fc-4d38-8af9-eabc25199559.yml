@@ -44,7 +44,6 @@ default:
     -
       value: '<p>Nokia 105 SS</p>'
       format: basic_html
-      summary: ''
   field_featured:
     -
       value: true

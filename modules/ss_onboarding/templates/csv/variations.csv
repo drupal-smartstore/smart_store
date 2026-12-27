@@ -1,0 +1,2 @@
+external_id,product_external_id,bundle,sku,title,status,price_number,price_currency,attribute_color_external_id,attribute_size_external_id,image_url,stock_level
+var_shirt_m,prod_shirt,clothing,SHIRT-M,Basic T-Shirt M,1,19.99,USD,color_black,size_m,,100

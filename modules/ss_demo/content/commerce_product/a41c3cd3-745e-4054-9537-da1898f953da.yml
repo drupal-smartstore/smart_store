@@ -41,7 +41,6 @@ default:
     -
       value: '<p><strong>iPhone 15 Pro Max</strong></p>'
       format: basic_html
-      summary: ''
   field_featured:
     -
       value: true

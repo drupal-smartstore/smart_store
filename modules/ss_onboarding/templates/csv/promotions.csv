@@ -1,0 +1,3 @@
+external_id,name,status,offer_type,offer_value,offer_currency,store_external_id
+promo_welcome,Welcome 10%,1,percentage,10,,store_main
+promo_gift_card,Gift card 50,1,gift_card_fixed,50,USD,store_main

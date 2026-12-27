@@ -1,0 +1,38 @@
+id: ss_onboarding_order_items
+label: 'Onboarding: order items'
+migration_group: smart_store_onboarding
+migration_tags:
+  - 'Smart Store Onboarding'
+source:
+  plugin: ss_onboarding_csv
+  template: order_items
+  header_offset: 0
+  ids:
+    - external_id
+process:
+  type:
+    plugin: default_value
+    default_value: default
+  order_id:
+    plugin: migration_lookup
+    migration: ss_onboarding_orders
+    source: order_external_id
+  purchased_entity:
+    plugin: entity_lookup
+    entity_type: commerce_product_variation
+    value_key: sku
+    source: sku
+  quantity: quantity
+  unit_price/number:
+    plugin: default_value
+    source: unit_price_number
+    default_value: '0'
+  unit_price/currency_code:
+    plugin: default_value
+    source: unit_price_currency
+    default_value: USD
+destination:
+  plugin: 'entity:commerce_order_item'
+migration_dependencies:
+  required:
+    - ss_onboarding_orders

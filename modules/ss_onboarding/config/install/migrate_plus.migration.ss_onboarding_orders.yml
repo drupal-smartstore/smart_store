@@ -1,0 +1,36 @@
+id: ss_onboarding_orders
+label: 'Onboarding: orders'
+migration_group: smart_store_onboarding
+migration_tags:
+  - 'Smart Store Onboarding'
+source:
+  plugin: ss_onboarding_csv
+  template: orders
+  header_offset: 0
+  ids:
+    - external_id
+process:
+  type:
+    plugin: default_value
+    default_value: default
+  order_number: order_number
+  store_id:
+    plugin: migration_lookup
+    migration: ss_onboarding_store
+    source: store_external_id
+  uid:
+    -
+      plugin: migration_lookup
+      migration: ss_onboarding_users
+      source: user_external_id
+    -
+      plugin: default_value
+      default_value: 0
+  mail: customer_email
+  state: state
+  workflow:
+    plugin: default_value
+    default_value: order_default
+destination:
+  plugin: 'entity:commerce_order'
+migration_dependencies: {}

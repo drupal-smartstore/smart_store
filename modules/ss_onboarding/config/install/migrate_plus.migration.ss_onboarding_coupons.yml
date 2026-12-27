@@ -1,0 +1,26 @@
+id: ss_onboarding_coupons
+label: 'Onboarding: coupons'
+migration_group: smart_store_onboarding
+migration_tags:
+  - 'Smart Store Onboarding'
+source:
+  plugin: ss_onboarding_csv
+  template: coupons
+  header_offset: 0
+  ids:
+    - external_id
+process:
+  promotion_id:
+    plugin: migration_lookup
+    migration: ss_onboarding_promotions
+    source: promotion_external_id
+  code: code
+  usage_limit:
+    plugin: default_value
+    source: usage_limit
+    default_value: null
+destination:
+  plugin: 'entity:commerce_promotion_coupon'
+migration_dependencies:
+  required:
+    - ss_onboarding_promotions

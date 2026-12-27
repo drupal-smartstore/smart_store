@@ -1,0 +1,32 @@
+id: ss_onboarding_promotions
+label: 'Onboarding: promotions'
+migration_group: smart_store_onboarding
+migration_tags:
+  - 'Smart Store Onboarding'
+source:
+  plugin: ss_onboarding_csv
+  template: promotions
+  header_offset: 0
+  ids:
+    - external_id
+process:
+  name: name
+  status:
+    plugin: ss_onboarding_boolean
+    source: status
+  offer:
+    plugin: ss_onboarding_build_commerce_offer
+  stores:
+    -
+      plugin: migration_lookup
+      migration: ss_onboarding_store
+      source: store_external_id
+    -
+      plugin: ss_onboarding_wrap_target_id
+  order_types:
+    plugin: default_value
+    default_value:
+      - default
+destination:
+  plugin: 'entity:commerce_promotion'
+migration_dependencies: {}

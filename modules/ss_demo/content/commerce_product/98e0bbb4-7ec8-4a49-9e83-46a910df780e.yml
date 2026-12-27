@@ -44,7 +44,6 @@ default:
     -
       value: '<ul><li>Fabric: 35% Rayon 60% Polyester 5% Spandex</li><li>Lightweight Pullover/Tunic Thin Hoodie/Flowy Tunic Shirts/Athleisure Tunic</li><li>Practical Adjustable Drawstring Design gives nice extra protection in winter</li><li>Stylish Pleated Front Design gives you enough room for flattering style</li><li>Long Sleeve Tunics Suitable for Casual Daily Wear or Office Work</li></ul>'
       format: full_html
-      summary: ''
   field_featured:
     -
       value: false

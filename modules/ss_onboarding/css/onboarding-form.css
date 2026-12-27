@@ -1,0 +1,88 @@
+.ss-onboarding-mode-header {
+  margin-bottom: 1rem;
+  max-width: 52rem;
+}
+
+.ss-onboarding-mode-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.ss-onboarding-back {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+}
+
+.ss-onboarding-lead {
+  margin-bottom: 1rem;
+  max-width: 52rem;
+}
+
+.ss-onboarding-section {
+  margin-bottom: 0.75rem;
+}
+
+.ss-onboarding-desc {
+  margin: 0 0 0.75rem;
+  color: var(--color-text-secondary, #555);
+  font-size: 0.9rem;
+  max-width: 52rem;
+}
+
+.ss-onboarding-upload-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.ss-onboarding-upload-row .form-item {
+  margin: 0;
+  flex: 1 1 16rem;
+}
+
+.ss-onboarding-ref {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.ss-onboarding-ref > summary {
+  cursor: pointer;
+  color: var(--color-link, #0074bd);
+}
+
+.ss-onboarding-ref-intro {
+  margin: 0 0 0.5rem;
+  color: var(--color-text-secondary, #555);
+}
+
+.ss-onboarding-ref-block {
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--color-border, #ddd);
+}
+
+.ss-onboarding-ref-block:first-of-type {
+  border-top: 0;
+}
+
+.ss-onboarding-ref-type {
+  display: inline-block;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-text, #222);
+  margin-bottom: 0.25rem;
+}
+
+.ss-onboarding-ref-block p {
+  margin: 0.15rem 0;
+  line-height: 1.4;
+}
+
+.ss-onboarding-label {
+  font-weight: 600;
+  color: var(--color-text-secondary, #555);
+}

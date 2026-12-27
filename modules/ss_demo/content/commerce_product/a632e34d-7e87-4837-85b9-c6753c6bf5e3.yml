@@ -41,7 +41,6 @@ default:
     -
       value: '<p>Samsung Galaxy S24 Ultra 5G AI Smartphone (Titanium Gray, 12GB, 512GB Storage)</p>'
       format: basic_html
-      summary: ''
   field_featured:
     -
       value: true

@@ -1,0 +1,7 @@
+record_type,external_id,name,parent_external_id,popular,image_url,attribute_id,color_code,bundle,title,status,store_external_id,body,featured,short_description,brand_external_id,categories_external_ids,path_alias,product_external_id,sku,price_number,price_currency,attribute_color_external_id,attribute_size_external_id,stock_level
+category,cat_accessories,Accessories,,1,,,,,,,,,,,,,,,,,,
+brand,brand_acme,Acme,,,,,,,,,,,,,,,,,,,
+attribute_value,color_black,Black,,,,color,#000000,,,,,,,,,,,,,,
+attribute_value,size_m,M,,,,size,,,,,,,,,,,,,,,
+product,prod_shirt,,,,,,,clothing,Basic T-Shirt,1,store_main,<p>Cotton tee.</p>,0,Soft tee,brand_acme,cat_accessories,/product/basic-t-shirt,,,,,
+variation,var_shirt_m,,,,,,,clothing,Basic T-Shirt M,1,,,,,,,,prod_shirt,SHIRT-M,19.99,USD,color_black,size_m,,100

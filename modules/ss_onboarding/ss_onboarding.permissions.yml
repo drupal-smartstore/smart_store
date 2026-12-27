@@ -1,0 +1,4 @@
+administer smart store onboarding:
+  title: 'Administer Smart Store onboarding'
+  description: 'Import catalog, customers, promotions, and orders from CSV.'
+  restrict access: true
